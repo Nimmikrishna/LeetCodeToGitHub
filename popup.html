@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LeetCode to GitHub Sync</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>LeetCode to GitHub</h1>
+    <label class="switch" title="Push every accepted submission">
+      <input type="checkbox" id="enabled" aria-label="Auto-push accepted submissions">
+      <span></span>
+    </label>
+  </header>
+
+  <div class="chain" aria-live="polite">
+    <div class="node" id="n-lc"><i></i><b>LeetCode</b><small id="lc-status">Checking…</small></div>
+    <div class="wire" id="wire"></div>
+    <div class="node" id="n-gh"><i></i><b>GitHub</b><small id="gh-status">Not connected</small></div>
+  </div>
+
+  <section id="lc-help" hidden>
+    <p>Sign in to leetcode.com in this browser. No password or token is needed. The extension watches the page you are already using.</p>
+    <button id="open-lc">Open LeetCode</button>
+  </section>
+
+  <section id="gh-connect" hidden>
+    <h2>Connect GitHub</h2>
+    <p>Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">fine-grained token</a>
+       for the repository that will hold your solutions. Under <em>Repository permissions</em>, set <em>Contents</em> to <em>Read and write</em>. Then paste it here.</p>
+    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" aria-label="GitHub token">
+    <div class="row">
+      <button id="connect" class="primary">Connect</button>
+      <a href="https://github.com/new" target="_blank" rel="noreferrer" class="muted">Need a repo? Create one</a>
+    </div>
+    <p class="err" id="gh-err" role="alert"></p>
+  </section>
+
+  <section id="gh-ready" hidden>
+    <div class="who">
+      <img id="avatar" alt="" width="22" height="22">
+      <span id="login"></span>
+      <button id="disconnect" class="link">Disconnect</button>
+    </div>
+    <label>Repository
+      <select id="repo"></select>
+    </label>
+    <p class="err" id="repo-err" role="alert"></p>
+    <details>
+      <summary>Options</summary>
+      <label>Folder in repo <input id="folder" placeholder="repo root" spellcheck="false"></label>
+      <label>Branch <input id="branch" placeholder="repo default" spellcheck="false"></label>
+    </details>
+    <p class="preview">Saved as <code id="preview"></code></p>
+    <div class="row"><button id="check">Check access</button><span id="check-out" class="muted" role="status"></span></div>
+  </section>
+
+  <section id="recent" hidden>
+    <h2>Recent pushes</h2>
+    <ul id="list"></ul>
+  </section>
+
+  <section>
+    <details id="diag">
+      <summary>Diagnostics</summary>
+      <p>Submit a problem on LeetCode, then reopen this panel to see which step ran.</p>
+      <ul id="dbg"></ul>
+      <div class="row"><button id="copy">Copy log</button><button id="clear" class="link">Clear</button></div>
+    </details>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

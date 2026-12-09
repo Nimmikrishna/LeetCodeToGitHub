@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode to GitHub Sync",
+  "version": "1.1.0",
+  "description": "Pushes your accepted LeetCode solutions to GitHub as /<difficulty>/<ProblemTitle>.<ext>.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "cookies"],
+  "host_permissions": ["https://leetcode.com/*", "https://api.github.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "LeetCode to GitHub Sync",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    { "matches": ["https://leetcode.com/*"], "js": ["inject.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://leetcode.com/*"], "js": ["content.js"], "run_at": "document_start" }
+  ]
+}
